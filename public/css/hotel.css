@@ -1,0 +1,157 @@
+/* IPSCRAP · Hotel San José — tema visual (azul oscuro con tarjetas de cristal).
+   Va en public/css/hotel.css y se enlaza DESPUÉS de los estilos que ya tienes. */
+
+:root {
+    --fondo-1: #081633;
+    --fondo-2: #10285c;
+    --acento: #1a5cff;
+    --acento-hover: #3a74ff;
+    --texto: #e8eefc;
+    --texto-suave: #9db4e6;
+    --vidrio: rgba(255, 255, 255, .07);
+    --borde: rgba(255, 255, 255, .16);
+    --rojo: #e5484d;
+    --gris: #47506b;
+    --verde: #2fbf71;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: linear-gradient(160deg, var(--fondo-1), var(--fondo-2)) fixed;
+    line-height: 1.5;
+}
+
+a { color: #8fb4ff; }
+h1, h2, h3 { color: #fff; margin: .4em 0 .5em; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.3rem; margin-top: 1.6rem; }
+h3 { font-size: 1.1rem; }
+small { color: var(--texto-suave); }
+
+/* Tarjetas */
+.card {
+    padding: 1.2rem 1.4rem;
+    margin: 1rem 0;
+    border-radius: 16px;
+    background: var(--vidrio);
+    border: 1px solid var(--borde);
+    backdrop-filter: blur(8px);
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: .8rem 0 1.4rem;
+    background: var(--vidrio);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+}
+th {
+    text-align: left;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--texto-suave);
+    background: rgba(255, 255, 255, .09);
+}
+th, td { padding: .65rem .85rem; border-bottom: 1px solid var(--borde); }
+tbody tr:hover { background: rgba(255, 255, 255, .05); }
+
+/* Formularios */
+label { display: block; margin: .8rem 0 .3rem; font-size: .85rem; color: var(--texto-suave); }
+input, select, textarea {
+    width: 100%;
+    max-width: 420px;
+    padding: .6rem .75rem;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: rgba(255, 255, 255, .08);
+    color: var(--texto);
+    font: inherit;
+}
+input.corto, select.corto { max-width: 200px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--acento); border-color: transparent; }
+select option { color: #111; }
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: .55rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--acento);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, transform .15s;
+}
+.btn:hover { background: var(--acento-hover); transform: translateY(-1px); }
+.btn.gris { background: var(--gris); }
+.btn.rojo { background: var(--rojo); }
+.acciones { white-space: nowrap; }
+.en-linea { display: inline; }
+
+/* Mensajes (por si tu plantilla usa estas clases) */
+.ok { padding: .7rem 1rem; border-radius: 10px; background: rgba(47, 191, 113, .15); border: 1px solid var(--verde); }
+.error { padding: .7rem 1rem; border-radius: 10px; background: rgba(229, 72, 77, .15); border: 1px solid var(--rojo); }
+
+/* Pantalla principal */
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+.hero {
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--borde);
+    background: linear-gradient(135deg, rgba(26, 92, 255, .35), rgba(255, 255, 255, .06));
+    background-size: cover;
+    background-position: center;
+}
+.hero h1 { margin: .6rem 0 .1rem; font-size: 2.2rem; letter-spacing: .02em; }
+.hero p { margin: 0; color: var(--texto-suave); }
+.logo {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--acento);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.seccion-titulo { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-suave); margin: 1.6rem 0 .7rem; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+
+.mosaico {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--vidrio);
+    border: 1px solid var(--borde);
+    color: var(--texto);
+    text-decoration: none;
+    transition: background .15s, transform .15s, border-color .15s;
+}
+.mosaico:hover { background: rgba(255, 255, 255, .13); transform: translateY(-2px); border-color: rgba(143, 180, 255, .6); }
+.mosaico .icono { font-size: 1.8rem; }
+.mosaico strong { display: block; color: #fff; }
+.mosaico small { display: block; }
+
+@media (max-width: 640px) {
+    .contenedor { padding: 1rem; }
+    .hero h1 { font-size: 1.8rem; }
+    table { display: block; overflow-x: auto; }
+}
